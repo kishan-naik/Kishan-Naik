@@ -1,0 +1,256 @@
+:root {
+  /* ## Change these colors to refresh the site quickly */
+  --bg: #f3f7fb;
+  --surface: #ffffff;
+  --text: hsl(221, 51%, 16%);
+  --muted: #5b6475;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --border: #dbe4f0;
+  --shadow: 0 16px 45px rgba(20, 33, 61, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Roboto, "Times New Roman", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.page-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.hero-content,
+.hero-photo-card,
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.hero-content {
+  padding: 32px;
+}
+
+.hero-photo-card {
+  padding: 18px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1,
+h2 {
+  margin-top: 0;
+}
+
+.lead {
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.button.primary {
+  background: var(--accent);
+  color: white;
+}
+
+.button.primary:hover {
+  background: var(--accent-strong);
+}
+
+.button.secondary {
+  color: var(--accent);
+  background: #e8f0ff;
+}
+
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.tab-button {
+  flex: 1 1 140px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  text-align: center;
+}
+
+.tab-button.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.card {
+  padding: 28px;
+}
+
+.text-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.list {
+  padding-left: 20px;
+  margin: 4px 0 0;
+}
+
+.activity-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.activity-columns > div {
+  background: #f8fbff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.gallery-card {
+  grid-column: span 4;
+  background: #f8fbff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: 0 8px 22px rgba(20, 33, 61, 0.05);
+  overflow: hidden;
+}
+
+.gallery-card img {
+  border-radius: 10px;
+  height: 210px;
+  width: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #ffffff;
+}
+
+.gallery-card figcaption {
+  padding: 10px 4px 2px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.gallery-card.tall {
+  grid-column: span 4;
+  grid-row: span 2;
+}
+
+.gallery-card.wide {
+  grid-column: span 8;
+}
+
+.gallery-card.square {
+  grid-column: span 4;
+}
+
+.gallery-card.short {
+  grid-column: span 4;
+}
+
+.upload-card {
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  background: #f8fbff;
+}
+
+.upload-card input {
+  margin-top: 10px;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-card,
+  .gallery-card.tall,
+  .gallery-card.wide,
+  .gallery-card.square,
+  .gallery-card.short {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
